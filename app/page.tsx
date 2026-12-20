@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { weddingData } from "./weddingData";
 
-const WEDDING_DATE = new Date("2027-12-07T00:00:00+05:30");
+const WEDDING_DATE = new Date(weddingData.date.iso);
 function RosePetalRain() {
   const petals = Array.from({ length: 24 }, (_, i) => i);
 
@@ -121,8 +122,8 @@ function ScratchReveal() {
   return (
     <div className="scratch-reveal">
       <Image
-        src="/images/yash.webp"
-        alt="Yash"
+        src={weddingData.images.main}
+        alt="Parth and Urvisha"
         fill
         priority
         className="scratch-photo"
@@ -188,13 +189,22 @@ export default function Home() {
     setRsvpSent(true);
   };
 
+  const seen = new Set<string>();
+const venues = weddingData.events
+  .flatMap((day) => day.items)
+  .filter((e) => {
+    if (seen.has(e.venue)) return false;
+    seen.add(e.venue);
+    return true;
+  });
+
   return (
     <main className="site-shell">
       <RosePetalRain />
       <div className={`envelope-screen ${opened ? "envelope-gone" : ""}`} aria-hidden={opened}>
         <div className="envelope-stars" />
 
-        <p lang="sa" className="font-deva text-xl text-gold-deep md:text-2xl ">॥ श्री गणेशाय नमः ॥</p>
+        <p lang="sa" className="font-deva text-xl text-gold-deep md:text-2xl ">{weddingData.main.title}</p>
         <div className="envelope-topline">A WEDDING INVITATION</div>
         <div
           className={`envelope ${isOpening ? "is-opening" : ""}`}
@@ -229,11 +239,11 @@ export default function Home() {
 
               <div className="card-ornament">✦</div>
 
-              <h2>Yash <i>&amp;</i> Yashvi</h2>
+              <h2>{weddingData.couple.groom} <i>&amp;</i> {weddingData.couple.bride}</h2>
 
               <div className="card-divider">❧</div>
 
-              <p className="card-date">07 · 12 · 2027</p>
+              <p className="card-date">{weddingData.date.short}</p>
 
               <span className="card-blessing">
                 WITH LOVE & BLESSINGS
@@ -245,36 +255,35 @@ export default function Home() {
           <div className="envelope-flap" >
             <div className="envelope-flap-shape" />
 
-
             {/* Front folded pocket is created with CSS */}
             <div className="envelope-seal">
-              <span>Y <i>&amp;</i> Y</span>
+              <span>{weddingData.couple.groomshort}<i>&amp;</i> {weddingData.couple.brideshort}</span>
               <small>WITH LOVE</small>
             </div>
           </div>
 
           <div className="envelope-name">
-            Yash <i>&amp;</i> Yashvi
+            {weddingData.couple.groom} <i>&amp;</i> {weddingData.couple.bride}
           </div>
 
           <div className="envelope-date">
-            07 · 12 · 2027
+            {weddingData.date.display}
           </div>
         </div>
         <p className="tap-note">TOUCH TO OPEN YOUR INVITATION <span>✦</span></p>
-        <div className="envelope-bottom">MADE WITH LOVE · DECEMBER 2027</div>
+        <div className="envelope-bottom">MADE WITH LOVE · {weddingData.date.monthyear}</div>
       </div>
 
       <div className={`invitation-site ${opened ? "site-visible" : ""}`}>
         <header className="site-header">
-          <a className="brand" href="#home">Y <i>&</i> Y</a>
+          <a className="brand" href="#home">{weddingData.couple.groomshort} <i>&</i> {weddingData.couple.brideshort}</a>
           <nav><a href="#story">OUR STORY</a><a href="#events">THE CELEBRATION</a><a href="#gallery">GALLERY</a><a href="#rsvp">RSVP</a></nav>
           <div className="header-right">
             <span className="header-date">
-              {t("07 DECEMBER 2027", "૦૭ ડિસેમ્બર ૨૦૨૭")}
+              {weddingData.date.display}
             </span>
 
-            <div className="language-switch">
+            {/* <div className="language-switch">
               <button
                 className={language === "en" ? "active" : ""}
                 onClick={() => setLanguage("en")}
@@ -288,7 +297,7 @@ export default function Home() {
               >
                 ગુજરાતી
               </button>
-            </div>
+            </div> */}
           </div>
         </header>
 
@@ -305,40 +314,42 @@ export default function Home() {
               />
             </div>
             {/* <p className="eyebrow"><span /> WITH THE BLESSINGS OF OUR FAMILIES <span /></p> */}
-            <p lang="sa" className="font-deva text-xl text-gold-deep md:text-2xl ">॥ श्री गणेशाय नमः ॥</p>
+            <p lang="sa" className="font-deva text-xl text-gold-deep md:text-2xl ">{weddingData.inner.title}</p>
             <p className="hero-subtitle" >
-              With the divine blessings of Lord Ganesha and the love of our families, we joyfully invite you to celebrate the wedding of
+              {weddingData.messages.subtitle}
             </p>
             <div className="couple-names">
-              {/* Bride */}
-              <div className="couple-name-block couple-name-block--bride">
-                <p className="couple-name">Dhruvi</p>
+              {/* Groom */}
+              <div className="couple-name-block couple-name-block--groom">
+                <p className="couple-name">{weddingData.couple.groom}</p>
                 <p className="couple-parent-label">
-                  Daughter of
+                  Son of
                   <span className="couple-parent-name">
-                    Vanitaben &amp; Nileshbhai
+                    {weddingData.couple.groomParents}
                   </span>
                 </p>
               </div>
+              
 
               {/* Ampersand */}
               <span className="couple-ampersand" aria-hidden="true">
                 &amp;
               </span>
 
-              {/* Groom */}
-              <div className="couple-name-block couple-name-block--groom">
-                <p className="couple-name">Nikunj</p>
+              {/* Bride */}
+              <div className="couple-name-block couple-name-block--bride">
+                <p className="couple-name">{weddingData.couple.bride}</p>
                 <p className="couple-parent-label">
-                  Son of
+                  Daughter of
                   <span className="couple-parent-name">
-                    Taramatiben &amp; Dharmendrabhai
+                    {weddingData.couple.brideParents}
                   </span>
                 </p>
               </div>
+              
             </div>
             <p className="hero-subtitle">Two hearts. One beautiful journey.<br />A lifetime of love begins here.</p>
-            <div className="hero-date"><span>MONDAY</span><b>07</b><span>DECEMBER<br />2027</span></div>
+            <div className="hero-date"><span>{weddingData.date.weekday}</span><b>{weddingData.date.date}</b><span>{weddingData.date.month}<br />{weddingData.date.year}</span></div>
             <a className="outline-link" href="#invitation">DISCOVER OUR INVITATION <span>↓</span></a>
           </div>
 
@@ -362,15 +373,28 @@ export default function Home() {
           <div className="section-ornament">✦　✧　✦</div>
           <p className="eyebrow dark">A JOYOUS CELEBRATION AWAITS</p>
           <h2>With hearts full of joy,<br /><em>we invite you</em></h2>
-          <p className="welcome-copy">Together with our families, we invite you to join us as we celebrate love, laughter, and the beginning of our forever. Your blessings and presence will make our day truly unforgettable.</p>
+          <p className="welcome-copy">{weddingData.messages.welcome}</p>
           <div className="gold-divider"><span>❧</span></div>
           <p className="count-label">THE COUNTDOWN TO OUR FOREVER</p>
           <div className="countdown-grid">
-            {Object.entries(timeLeft).map(([label, value]) => <div className="count-cell" key={label}><strong>{String(value).padStart(2, "0")}</strong><span>{label}</span></div>)}
+            {[
+              ["days", "DAYS"],
+              ["hours", "HOURS"],
+              ["minutes", "MINUTES"],
+              ["seconds", "SECONDS"],
+            ].map(([key, label]) => (
+              <div className="count-cell" key={key}>
+                <strong>
+                  {String(timeLeft[key as keyof typeof timeLeft]).padStart(2, "0")}
+                </strong>
+                <span>{label}</span>
+              </div>
+            ))}
           </div>
-          <p className="signature">With love & gratitude,<br /><strong>Yash & Yashvi</strong></p>
+          <p className="signature">With love & gratitude,<br /><strong>{weddingData.couple.bride} & {weddingData.couple.groom}</strong></p>
           <div className="side-flower right">❀</div>
         </section>
+
 
         <section className="wedding-events" id="events">
           <div className="wedding-events__pattern" aria-hidden="true" />
@@ -389,244 +413,106 @@ export default function Home() {
               </div>
 
               <p className="wedding-events__intro">
-                Two days of rituals, music and blessings in Viramgam.
+                A beautiful celebration of love, rituals and blessings.
               </p>
             </header>
 
-            {/* DAY ONE */}
-            <div className="wedding-events__day">
-              <span>DAY ONE · THURSDAY, 28 JANUARY 2027</span>
-            </div>
-
-            <div className="wedding-events__timeline">
-              <article className="wedding-event">
-                <div className="wedding-event__timeline-icon">♙</div>
-
-                <div className="wedding-event__card">
-                  <span className="wedding-event__time">2:45 PM</span>
-                  <h3>Mandap Muhurat</h3>
-                  <p className="wedding-event__description">
-                    An auspicious Ganesh puja blesses the mandap as the wedding
-                    festivities begin.
-                  </p>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">▦</span>
-                    <p>Thursday, 28 January 2027</p>
-                  </div>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">◷</span>
-                    <p>2:45 PM onwards</p>
-                  </div>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">♧</span>
-                    <p><span>Dress code · </span>Traditional Indian</p>
-                  </div>
-
-                  <div className="wedding-event__meta wedding-event__venue">
-                    <span className="wedding-event__meta-icon">⌖</span>
-                    <p>
-                      <strong>Om Bunglows</strong>
-                      <small>23, Om Bunglows, Opp. Navyug School, Viramgam</small>
-                    </p>
-                  </div>
-
-                  <a
-                    className="wedding-event__directions"
-                    href="https://maps.app.goo.gl/By1iuzFuZFrLtPrb6"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    ↗ &nbsp; GET DIRECTIONS
-                  </a>
+            {weddingData.events.map((day, dayIndex) => (
+              <div key={dayIndex}>
+                <div
+                  className={`wedding-events__day ${dayIndex > 0 ? "wedding-events__day--second" : ""
+                    }`}
+                >
+                  <span>{day.day}</span>
                 </div>
-              </article>
+                <div className="venue-list">
+  {venues.map((v, i) => (
+    <article className="venue-card" key={i}>
+      <div className="venue-card__icon">⌖</div>
+      <span className="venue-card__label">VENUE</span>
+      <h3>{v.venue}</h3>
+      {v.address && v.address !== v.venue && <p>{v.address}</p>}
+      <a
+        className="wedding-event__directions"
+        href={v.directions}
+        target="_blank"
+        rel="noreferrer"
+      >
+        ↗ &nbsp; GET DIRECTIONS
+      </a>
+    </article>
+  ))}
+</div>
 
-              <article className="wedding-event">
-                <div className="wedding-event__timeline-icon">❋</div>
+                {/* <div className="wedding-events__timeline">
+                  {day.items.map((event, eventIndex) => (
+                    <article
+                      className="wedding-event"
+                      key={`${dayIndex}-${eventIndex}`}
+                    >
+                      <div className="wedding-event__timeline-icon">
+                        {event.icon}
+                      </div>
 
-                <div className="wedding-event__card">
-                  <span className="wedding-event__time">9:00 PM</span>
-                  <h3>Garba</h3>
-                  <p className="wedding-event__description">
-                    A joyous night of dhol, dandiya and swirling garba under the stars.
-                  </p>
+                      <div className="wedding-event__card">
+                        <span className="wedding-event__time">
+                          {event.time}
+                        </span>
 
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">▦</span>
-                    <p>Thursday, 28 January 2027</p>
-                  </div>
+                        <h3>{event.title}</h3>
 
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">◷</span>
-                    <p>9:00 PM onwards</p>
-                  </div>
+                        <p className="wedding-event__description">
+                          {event.description}
+                        </p>
 
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">♧</span>
-                    <p><span>Dress code · </span>Chaniya Choli &amp; Kediyu</p>
-                  </div>
+                        <div className="wedding-event__meta">
+                          <span className="wedding-event__meta-icon">▦</span>
+                          <p>{event.date}</p>
+                        </div>
 
-                  <div className="wedding-event__meta wedding-event__venue">
-                    <span className="wedding-event__meta-icon">⌖</span>
-                    <p>
-                      <strong>Kankuba Farmhouse Partyplot</strong>
-                      <small>Viramgam</small>
-                    </p>
-                  </div>
+                        <div className="wedding-event__meta">
+                          <span className="wedding-event__meta-icon">◷</span>
+                          <p>{event.time} onwards</p>
+                        </div>
 
-                  <a
-                    className="wedding-event__directions"
-                    href="https://www.google.com/maps/search/?api=1&query=Kankuba+Farmhouse+Partyplot+Viramgam"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    ↗ &nbsp; GET DIRECTIONS
-                  </a>
-                </div>
-              </article>
-            </div>
+                        <div className="wedding-event__meta">
+                          <span className="wedding-event__meta-icon">♧</span>
+                          <p>
+                            <span>Dress code · </span>
+                            {event.dressCode}
+                          </p>
+                        </div>
 
-            {/* DAY TWO */}
-            <div className="wedding-events__day wedding-events__day--second">
-              <span>DAY TWO · FRIDAY, 29 JANUARY 2027</span>
-            </div>
+                        <div className="wedding-event__meta wedding-event__venue">
+                          <span className="wedding-event__meta-icon">⌖</span>
+                          <p>
+                            <strong>{event.venue}</strong>
+                            <small>{event.address}</small>
+                          </p>
+                        </div>
 
-            <div className="wedding-events__timeline">
-              <article className="wedding-event">
-                <div className="wedding-event__timeline-icon">♔</div>
-
-                <div className="wedding-event__card">
-                  <span className="wedding-event__time">10:00 AM</span>
-                  <h3>Mameru</h3>
-                  <p className="wedding-event__description">
-                    The bride’s maternal family arrives with gifts, sweets and
-                    heartfelt blessings.
-                  </p>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">▦</span>
-                    <p>Friday, 29 January 2027</p>
-                  </div>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">◷</span>
-                    <p>10:00 AM onwards</p>
-                  </div>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">♧</span>
-                    <p><span>Dress code · </span>Traditional Indian</p>
-                  </div>
-
-                  <div className="wedding-event__meta wedding-event__venue">
-                    <span className="wedding-event__meta-icon">⌖</span>
-                    <p>
-                      <strong>Kankuba Farmhouse Partyplot</strong>
-                      <small>Viramgam</small>
-                    </p>
-                  </div>
-
-                  <a
-                    className="wedding-event__directions"
-                    href="https://www.google.com/maps/search/?api=1&query=Kankuba+Farmhouse+Partyplot+Viramgam"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    ↗ &nbsp; GET DIRECTIONS
-                  </a>
-                </div>
-              </article>
-
-              <article className="wedding-event">
-                <div className="wedding-event__timeline-icon">♧</div>
-
-                <div className="wedding-event__card">
-                  <span className="wedding-event__time">5:15 PM</span>
-                  <h3>Wedding Ceremony (Pheras)</h3>
-                  <p className="wedding-event__description">
-                    Dhruvi &amp; Nikunj take the seven sacred vows around the holy fire.
-                  </p>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">▦</span>
-                    <p>Friday, 29 January 2027</p>
-                  </div>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">◷</span>
-                    <p>5:15 PM onwards</p>
-                  </div>
-
-                  <div className="wedding-event__meta">
-                    <span className="wedding-event__meta-icon">♧</span>
-                    <p><span>Dress code · </span>Royal Traditional</p>
-                  </div>
-
-                  <div className="wedding-event__meta wedding-event__venue">
-                    <span className="wedding-event__meta-icon">⌖</span>
-                    <p>
-                      <strong>Kankuba Farmhouse Partyplot</strong>
-                      <small>Viramgam</small>
-                    </p>
-                  </div>
-
-                  <a
-                    className="wedding-event__directions"
-                    href="https://www.google.com/maps/search/?api=1&query=Kankuba+Farmhouse+Partyplot+Viramgam"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    ↗ &nbsp; GET DIRECTIONS
-                  </a>
-                </div>
-              </article>
-            </div>
+                        <a
+                          className="wedding-event__directions"
+                          href={event.directions}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          ↗ &nbsp; GET DIRECTIONS
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div> */}
+              </div>
+            ))}
 
             <p className="wedding-events__footer">
-              YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE
+              {weddingData.footer.message}
             </p>
           </div>
         </section>
 
-
-        {/* <section className="couple-section" id="story">
-          <div className="couple-heading"><p className="eyebrow dark">TWO SOULS, ONE DESTINY</p><h2>Meet the <em>couple</em></h2><p>Every love story is beautiful, but ours is our favourite.</p></div>
-          <div className="couple-cards">
-            <article className="person-card groom-card"><div className="person-photo"><Image src="/images/yash.webp" alt="Yash" fill sizes="(max-width: 760px) 80vw, 32vw" className="person-image" /></div><span className="person-role">THE GROOM</span><h3>Yash</h3><p>A heart ready for a lifetime of memories.</p></article>
-            <div className="ampersand">&</div>
-            <article className="person-card bride-card"><div className="bride-placeholder"><span>Y</span><small>HER PORTRAIT</small></div><span className="person-role">THE BRIDE</span><h3>Yashvi</h3><p>Her photograph will be added soon.</p></article>
-          </div>
-          <div className="story-note"><span>❧</span><p>And so, two families come together<br />to celebrate a promise of forever.</p><span>❧</span></div>
-        </section> */}
-
-
-        {/* <section className="events-section" id="events">
-          <div className="event-stars" />
-          <div className="event-heading"><p className="eyebrow light"><span /> SAVE THE DATE <span /></p><h2>The wedding<br /><em>celebration</em></h2><p>One special day, a lifetime of memories.</p></div>
-          <PeacockMark />
-          <div className="event-date-lockup"><span>MONDAY</span><strong>07</strong><span>DECEMBER<br />2027</span></div>
-          <div className="event-cards">
-            <article className="event-card"><span className="event-icon">✧</span><small>THE MAIN CELEBRATION</small><h3>Wedding Ceremony</h3><p>Join us as we begin our forever, surrounded by family, friends, and blessings.</p><span className="event-detail">TIME & VENUE TO BE ANNOUNCED</span></article>
-            <article className="event-card"><span className="event-icon">❀</span><small>LET'S CELEBRATE TOGETHER</small><h3>Wedding Festivities</h3><p>More joyful moments and celebrations with our loved ones.</p><span className="event-detail">FUNCTION DETAILS COMING SOON</span></article>
-          </div>
-          <p className="event-footer">YOUR PRESENCE IS OUR PRESENT</p>
-        </section> */}
-
-        {/* <section className="gallery-section" id="gallery">
-          <p className="eyebrow dark">A GLIMPSE OF US</p><h2>Moments to <em>treasure</em></h2>
-          <div className="gallery-grid"><div className="gallery-main"><Image src="/images/yash.webp" alt="Yash outdoors" fill sizes="(max-width: 760px) 90vw, 45vw" className="gallery-image" /><span>YASH</span></div><div className="gallery-placeholder"><div>Y <i>&</i> Y</div><p>OUR PHOTOS<br />COMING SOON</p></div></div>
-        </section> */}
-
-        {/* <section className="rsvp-section" id="rsvp">
-          <div className="rsvp-inner"><p className="eyebrow light">WE HOPE YOU CAN JOIN US</p><h2>Kindly <em>reply</em></h2><p className="rsvp-copy">Your presence will make our celebration complete. Let us know if you can join us.</p>
-            {rsvpSent ? <div className="rsvp-success"><span>✦</span><h3>Thank you, {guestName}!</h3><p>Your response has been noted in this demo invitation.</p></div> : <form className="rsvp-form" onSubmit={submitRsvp}><label htmlFor="guestName">YOUR NAME</label><input id="guestName" value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="Enter your name" required /><label htmlFor="attendance">YOUR RESPONSE</label><select id="attendance" value={attendance} onChange={(e) => setAttendance(e.target.value)}><option>Joyfully accepts</option><option>Regretfully declines</option></select><button type="submit">SEND RESPONSE <span>↗</span></button></form>}
-          </div>
-        </section> */}
-
-        <footer className="site-footer"><div className="footer-monogram">Y <i>&</i> Y</div><p>ONE LOVE · ONE LIFE · FOREVER</p><strong>Yash & Yashvi</strong><span>07 · 12 · 2027</span></footer>
+        <footer className="site-footer"><div className="footer-monogram">{weddingData.couple.groomshort} <i>&</i> {weddingData.couple.brideshort}</div><p>ONE LOVE · ONE LIFE · FOREVER</p><strong>{weddingData.couple.groom} & {weddingData.couple.bride}</strong><span>{weddingData.date.short}</span></footer>
       </div>
     </main>
   );
