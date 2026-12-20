@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type PointerEvent,
+} from "react";
 import { weddingData } from "./weddingData";
 
 const WEDDING_DATE = new Date(weddingData.date.iso);
@@ -26,7 +32,16 @@ function RosePetalRain() {
   );
 }
 function PeacockMark() {
-  return <div className="peacock-mark" aria-hidden="true"><span className="feather f1" /><span className="feather f2" /><span className="feather f3" /><span className="feather f4" /><span className="feather f5" /><span className="peacock-body">♧</span></div>;
+  return (
+    <div className="peacock-mark" aria-hidden="true">
+      <span className="feather f1" />
+      <span className="feather f2" />
+      <span className="feather f3" />
+      <span className="feather f4" />
+      <span className="feather f5" />
+      <span className="peacock-body">♧</span>
+    </div>
+  );
 }
 function ScratchReveal() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -155,18 +170,21 @@ function ScratchReveal() {
   );
 }
 
-
 export default function Home() {
   const [opened, setOpened] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
   const [guestName, setGuestName] = useState("");
   const [attendance, setAttendance] = useState("Joyfully accepts");
   const [rsvpSent, setRsvpSent] = useState(false);
   const [language, setLanguage] = useState<"en" | "gu">("en");
 
-  const t = (en: string, gu: string) =>
-    language === "en" ? en : gu;
+  const t = (en: string, gu: string) => (language === "en" ? en : gu);
 
   useEffect(() => {
     const update = () => {
@@ -190,21 +208,26 @@ export default function Home() {
   };
 
   const seen = new Set<string>();
-const venues = weddingData.events
-  .flatMap((day) => day.items)
-  .filter((e) => {
-    if (seen.has(e.venue)) return false;
-    seen.add(e.venue);
-    return true;
-  });
+  const venues = weddingData.events
+    .flatMap((day) => day.items)
+    .filter((e) => {
+      if (seen.has(e.venue)) return false;
+      seen.add(e.venue);
+      return true;
+    });
 
   return (
     <main className="site-shell">
       <RosePetalRain />
-      <div className={`envelope-screen ${opened ? "envelope-gone" : ""}`} aria-hidden={opened}>
+      <div
+        className={`envelope-screen ${opened ? "envelope-gone" : ""}`}
+        aria-hidden={opened}
+      >
         <div className="envelope-stars" />
 
-        <p lang="sa" className="font-deva text-xl text-gold-deep md:text-2xl ">{weddingData.main.title}</p>
+        <p lang="sa" className="font-deva text-xl text-gold-deep md:text-2xl ">
+          {weddingData.main.title}
+        </p>
         <div className="envelope-topline">A WEDDING INVITATION</div>
         <div
           className={`envelope ${isOpening ? "is-opening" : ""}`}
@@ -233,31 +256,33 @@ const venues = weddingData.events
             <div className="invite-card-inner">
               <p className="card-ganesh">|| Shri Ganeshaya Namah ||</p>
 
-              <span className="card-small-title">
-                THE WEDDING INVITATION
-              </span>
+              <span className="card-small-title">THE WEDDING INVITATION</span>
 
               <div className="card-ornament">✦</div>
 
-              <h2>{weddingData.couple.groom} <i>&amp;</i> {weddingData.couple.bride}</h2>
+              <h2>
+                {weddingData.couple.groom} <i>&amp;</i>{" "}
+                {weddingData.couple.bride}
+              </h2>
 
               <div className="card-divider">❧</div>
 
               <p className="card-date">{weddingData.date.short}</p>
 
-              <span className="card-blessing">
-                WITH LOVE & BLESSINGS
-              </span>
+              <span className="card-blessing">WITH LOVE & BLESSINGS</span>
             </div>
           </div>
 
           {/* Envelope opening flap */}
-          <div className="envelope-flap" >
+          <div className="envelope-flap">
             <div className="envelope-flap-shape" />
 
             {/* Front folded pocket is created with CSS */}
             <div className="envelope-seal">
-              <span>{weddingData.couple.groomshort}<i>&amp;</i> {weddingData.couple.brideshort}</span>
+              <span>
+                {weddingData.couple.groomshort}
+                <i>&amp;</i> {weddingData.couple.brideshort}
+              </span>
               <small>WITH LOVE</small>
             </div>
           </div>
@@ -266,22 +291,30 @@ const venues = weddingData.events
             {weddingData.couple.groom} <i>&amp;</i> {weddingData.couple.bride}
           </div>
 
-          <div className="envelope-date">
-            {weddingData.date.display}
-          </div>
+          <div className="envelope-date">{weddingData.date.display}</div>
         </div>
-        <p className="tap-note">TOUCH TO OPEN YOUR INVITATION <span>✦</span></p>
-        <div className="envelope-bottom">MADE WITH LOVE · {weddingData.date.monthyear}</div>
+        <p className="tap-note">
+          TOUCH TO OPEN YOUR INVITATION <span>✦</span>
+        </p>
+        <div className="envelope-bottom">
+          MADE WITH LOVE · {weddingData.date.monthyear}
+        </div>
       </div>
 
       <div className={`invitation-site ${opened ? "site-visible" : ""}`}>
         <header className="site-header">
-          <a className="brand" href="#home">{weddingData.couple.groomshort} <i>&</i> {weddingData.couple.brideshort}</a>
-          <nav><a href="#story">OUR STORY</a><a href="#events">THE CELEBRATION</a><a href="#gallery">GALLERY</a><a href="#rsvp">RSVP</a></nav>
+          <a className="brand" href="#home">
+            {weddingData.couple.groomshort} <i>&</i>{" "}
+            {weddingData.couple.brideshort}
+          </a>
+          <nav>
+            <a href="#story">OUR STORY</a>
+            <a href="#events">THE CELEBRATION</a>
+            <a href="#gallery">GALLERY</a>
+            <a href="#rsvp">RSVP</a>
+          </nav>
           <div className="header-right">
-            <span className="header-date">
-              {weddingData.date.display}
-            </span>
+            <span className="header-date">{weddingData.date.display}</span>
 
             {/* <div className="language-switch">
               <button
@@ -302,7 +335,8 @@ const venues = weddingData.events
         </header>
 
         <section className="hero-section" id="home">
-          <div className="hero-sparkle sparkle-a">✧</div><div className="hero-sparkle sparkle-b">✦</div>
+          <div className="hero-sparkle sparkle-a">✧</div>
+          <div className="hero-sparkle sparkle-b">✦</div>
           <div className="hero-content">
             <div className="ganesh-intro-logo">
               <Image
@@ -314,10 +348,13 @@ const venues = weddingData.events
               />
             </div>
             {/* <p className="eyebrow"><span /> WITH THE BLESSINGS OF OUR FAMILIES <span /></p> */}
-            <p lang="sa" className="font-deva text-xl text-gold-deep md:text-2xl ">{weddingData.inner.title}</p>
-            <p className="hero-subtitle" >
-              {weddingData.messages.subtitle}
+            <p
+              lang="sa"
+              className="font-deva text-xl text-gold-deep md:text-2xl "
+            >
+              {weddingData.inner.title}
             </p>
+            <p className="hero-subtitle">{weddingData.messages.subtitle}</p>
             <div className="couple-names">
               {/* Groom */}
               <div className="couple-name-block couple-name-block--groom">
@@ -329,7 +366,6 @@ const venues = weddingData.events
                   </span>
                 </p>
               </div>
-              
 
               {/* Ampersand */}
               <span className="couple-ampersand" aria-hidden="true">
@@ -346,11 +382,23 @@ const venues = weddingData.events
                   </span>
                 </p>
               </div>
-              
             </div>
-            <p className="hero-subtitle">Two hearts. One beautiful journey.<br />A lifetime of love begins here.</p>
-            <div className="hero-date"><span>{weddingData.date.weekday}</span><b>{weddingData.date.date}</b><span>{weddingData.date.month}<br />{weddingData.date.year}</span></div>
-            <a className="outline-link" href="#invitation">DISCOVER OUR INVITATION <span>↓</span></a>
+            <p className="hero-subtitle">
+              Two hearts. One beautiful journey.
+              <br />A lifetime of love begins here.
+            </p>
+            <div className="hero-date">
+              <span>{weddingData.date.weekday}</span>
+              <b>{weddingData.date.date}</b>
+              <span>
+                {weddingData.date.month}
+                <br />
+                {weddingData.date.year}
+              </span>
+            </div>
+            <a className="outline-link" href="#invitation">
+              DISCOVER OUR INVITATION <span>↓</span>
+            </a>
           </div>
 
           <div className="hero-portrait-wrap">
@@ -360,21 +408,27 @@ const venues = weddingData.events
               <ScratchReveal />
             </div>
 
-            <p className="portrait-caption">
-              THE BEGINNING OF FOREVER
-            </p>
+            <p className="portrait-caption">THE BEGINNING OF FOREVER</p>
           </div>
 
-          <div className="hero-bottom-note">SCROLL TO EXPLORE <span>↓</span></div>
+          <div className="hero-bottom-note">
+            SCROLL TO EXPLORE <span>↓</span>
+          </div>
         </section>
 
         <section className="welcome-section" id="invitation">
           <div className="side-flower">❀</div>
           <div className="section-ornament">✦　✧　✦</div>
           <p className="eyebrow dark">A JOYOUS CELEBRATION AWAITS</p>
-          <h2>With hearts full of joy,<br /><em>we invite you</em></h2>
+          <h2>
+            With hearts full of joy,
+            <br />
+            <em>we invite you</em>
+          </h2>
           <p className="welcome-copy">{weddingData.messages.welcome}</p>
-          <div className="gold-divider"><span>❧</span></div>
+          <div className="gold-divider">
+            <span>❧</span>
+          </div>
           <p className="count-label">THE COUNTDOWN TO OUR FOREVER</p>
           <div className="countdown-grid">
             {[
@@ -385,16 +439,24 @@ const venues = weddingData.events
             ].map(([key, label]) => (
               <div className="count-cell" key={key}>
                 <strong>
-                  {String(timeLeft[key as keyof typeof timeLeft]).padStart(2, "0")}
+                  {String(timeLeft[key as keyof typeof timeLeft]).padStart(
+                    2,
+                    "0",
+                  )}
                 </strong>
                 <span>{label}</span>
               </div>
             ))}
           </div>
-          <p className="signature">With love & gratitude,<br /><strong>{weddingData.couple.bride} & {weddingData.couple.groom}</strong></p>
+          <p className="signature">
+            With love & gratitude,
+            <br />
+            <strong>
+              {weddingData.couple.bride} & {weddingData.couple.groom}
+            </strong>
+          </p>
           <div className="side-flower right">❀</div>
         </section>
-
 
         <section className="wedding-events" id="events">
           <div className="wedding-events__pattern" aria-hidden="true" />
@@ -420,29 +482,30 @@ const venues = weddingData.events
             {weddingData.events.map((day, dayIndex) => (
               <div key={dayIndex}>
                 <div
-                  className={`wedding-events__day ${dayIndex > 0 ? "wedding-events__day--second" : ""
-                    }`}
+                  className={`wedding-events__day ${
+                    dayIndex > 0 ? "wedding-events__day--second" : ""
+                  }`}
                 >
                   <span>{day.day}</span>
                 </div>
                 <div className="venue-list">
-  {venues.map((v, i) => (
-    <article className="venue-card" key={i}>
-      <div className="venue-card__icon">⌖</div>
-      <span className="venue-card__label">VENUE</span>
-      <h3>{v.venue}</h3>
-      {v.address && v.address !== v.venue && <p>{v.address}</p>}
-      <a
-        className="wedding-event__directions"
-        href={v.directions}
-        target="_blank"
-        rel="noreferrer"
-      >
-        ↗ &nbsp; GET DIRECTIONS
-      </a>
-    </article>
-  ))}
-</div>
+                  {venues.map((v, i) => (
+                    <article className="venue-card" key={i}>
+                      <div className="venue-card__icon">⌖</div>
+                      <span className="venue-card__label">VENUE</span>
+                      <h3>{v.venue}</h3>
+                      {v.address && v.address !== v.venue && <p>{v.address}</p>}
+                      <a
+                        className="wedding-event__directions"
+                        href={v.directions}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        ↗ &nbsp; GET DIRECTIONS
+                      </a>
+                    </article>
+                  ))}
+                </div>
 
                 {/* <div className="wedding-events__timeline">
                   {day.items.map((event, eventIndex) => (
@@ -512,7 +575,52 @@ const venues = weddingData.events
           </div>
         </section>
 
-        <footer className="site-footer"><div className="footer-monogram">{weddingData.couple.groomshort} <i>&</i> {weddingData.couple.brideshort}</div><p>ONE LOVE · ONE LIFE · FOREVER</p><strong>{weddingData.couple.groom} & {weddingData.couple.bride}</strong><span>{weddingData.date.short}</span></footer>
+        <footer className="site-footer">
+          <div className="footer-monogram">
+            {weddingData.couple.groomshort} <i>&</i>{" "}
+            {weddingData.couple.brideshort}
+          </div>
+          <p>ONE LOVE · ONE LIFE · FOREVER</p>
+          <strong>
+            {weddingData.couple.groom} & {weddingData.couple.bride}
+          </strong>
+          <span>{weddingData.date.short}</span>
+          <div className="footer-credit">
+            <span className="footer-credit__label">
+              WEDDING CARD CREATED BY
+            </span>
+            <a
+              className="footer-instagram"
+              href={weddingData.footer.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Instagram profile"
+            >
+              <svg
+                className="instagram-logo"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle
+                  cx="17.5"
+                  cy="6.8"
+                  r="0.8"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+
+              <span>{weddingData.footer.instagram}</span>
+            </a>
+          </div>
+        </footer>
       </div>
     </main>
   );

@@ -992,3 +992,133 @@ body:has(.envelope-screen:not(.envelope-gone)) {
   .venue-card { padding: 40px 20px 26px; border-radius: 5px 24px 5px 24px; }
   .venue-card p { font-size: 18px; }
 }
+
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.site-footer .footer-date {
+  display: block;
+  margin-top: 42px;
+  color: #c9a96e;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.site-footer .footer-instagram {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #c9a96e;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.site-footer .instagram-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.site-footer .footer-instagram:hover {
+  color: #f5dfaa;
+  transform: translateY(-2px);
+}
+
+.footer-instagram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 8px 18px;
+
+  color: #c9a96e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+
+  text-decoration: none;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  border-radius: 30px;
+
+  transition: all 0.3s ease;
+}
+
+.instagram-logo {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.footer-instagram:hover {
+  color: #f5dfaa;
+  border-color: #c9a96e;
+  background: rgba(201, 169, 110, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Divider line above the credit (Instagram) */
+.site-footer .footer-instagram {
+  position: relative;
+  margin-top: 48px; /* line ane id vachche space */
+}
+
+.site-footer .footer-instagram::before {
+  content: '';
+  position: absolute;
+  top: -24px;               /* line ni position */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;             /* line ni length */
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* hover ma button upar jay to line pan sathe na hale */
+.site-footer .footer-instagram:hover::before {
+  transform: translateX(-50%) translateY(2px);
+}
+
+/* Credit block: line + "created by" + id */
+.footer-credit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 48px;
+  padding-top: 24px;
+}
+
+/* gold divider line */
+.footer-credit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(320px, 80vw);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #c9a45d99, transparent);
+}
+
+.footer-credit__label {
+  font-family: var(--display);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #c9a96e;
+  opacity: .7;
+}
+
+.footer-credit .footer-instagram {
+  margin-top: 10px;
+}
